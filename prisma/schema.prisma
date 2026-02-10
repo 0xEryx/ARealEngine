@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"  // 生产环境使用 PostgreSQL
+  // 本地开发如果想用 SQLite，改为: provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Model3D {
+  id          String   @id @default(cuid())
+  name        String
+  fileName    String
+  filePath    String
+  fileSize    Int
+  mimeType    String
+  uploadedAt  DateTime @default(now())
+  shareUrl    String   @unique
+  qrCode      String?  @db.Text  // Base64 encoded QR code (使用 Text 类型存储长字符串)
+  views       Int      @default(0)
+  
+  @@index([shareUrl])
+}
+

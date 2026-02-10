@@ -1,0 +1,45 @@
+{
+  "name": "areal-engine",
+  "author": "Wiggins LYU (https://twitter.com/KonB_Wigg)",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "db:seed": "prisma db seed",
+    "setup": "bash scripts/setup.sh",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@google/model-viewer": "^4.0.0",
+    "@prisma/client": "^6.0.0",
+    "@vercel/blob": "^2.0.0",
+    "multer": "^1.4.5-lts.1",
+    "next": "16.0.1",
+    "openai": "^4.67.0",
+    "qrcode": "^1.5.4",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-toastify": "^11.0.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.170.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.1",
+    "prisma": "^6.0.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
